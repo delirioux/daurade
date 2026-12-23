@@ -1,3 +1,10 @@
+# Daurade 1.1.1
+
+Faster knobs: a quick turn goes up to eight times as far on wide values (the tempo, the songs);
+a slow turn is a step a click as ever. Styles, sounds and other lists stay a step a click at any speed.
+
+To go back: Felucca's or [Tuna](https://github.com/delirioux/tuna)'s installer, or the official V15.
+
 # Daurade 1.1
 
 More than one song.

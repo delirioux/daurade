@@ -821,6 +821,19 @@ static void du_load_set(da_ui *u, int i)
     g->sound_sig++;
 }
 
+/* how many steps the knob's value has from end to end (0: a list, an action), for the faster turns (knob_accel.h) */
+int du_knob_steps(const da_ui *u, int k)
+{
+    if (k == DU_K_SELECT)
+        return 200 - 60;                             /* the tempo */
+    if (k == DU_K_ALGO)
+        return 1000;                               /* the songs */
+    if (k < DU_K1 || k > DU_K4)
+        return 0;
+    const du_cdef *c = &DU_CARDS[u->page][k - DU_K1];
+    return c->kind == DC_NUM || c->kind == DC_CRUSH || c->kind == DC_SIGNED ? (c->hi - c->lo) / c->step : 0;
+}
+
 void du_knob(da_ui *u, int k, int d)
 {
     da_groove *g = u->g;

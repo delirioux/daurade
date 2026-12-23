@@ -55,5 +55,27 @@ w.web_enc(EN.K1, 2);   // SWEEP
 run(3);
 check("a setting changed while stopped reaches the flash", w.web_flash_writes_count() > writes);
 
+// the knobs: a slow turn a step a detent, a fast one further, the other way and after a rest a step again
+{
+  const turn = (e, n, sec) => { for (let i = 0; i < Math.abs(n); i++) { w.web_enc(e, Math.sign(n)); run(sec); } };
+  const bpm = () => w.web_da_bpm();
+  turn(EN.SELECT, -60, 0.011); run(0.5);           // (down, clear of the top)
+  let was = bpm();
+  turn(EN.SELECT, 8, 0.1);
+  check(`SELECT, 8 slow detents: +8 BPM (${was} -> ${bpm()})`, bpm() === was + 8);
+  run(0.5); was = bpm();
+  turn(EN.SELECT, 8, 0.011);
+  check(`SELECT, 8 fast detents: further (${was} -> ${bpm()})`, bpm() >= was + 20);
+  was = bpm(); turn(EN.SELECT, -1, 0.011);
+  check(`the other way: one step (${was} -> ${bpm()})`, bpm() === was - 1);
+  run(0.5); const song = w.web_da_song();
+  turn(EN.ALGO, 12, 0.011);
+  const far = (w.web_da_song() - song + 1000) % 1000;
+  check(`ALGORITHM, 12 fast detents: ${far} songs on`, far >= 24 && far <= 82);
+  run(0.5); const st = w.web_da_style();
+  turn(EN.PRESETS, 3, 0.011);
+  check("PRESETS, a list: 3 fast detents, 3 styles", (w.web_da_style() - st + 10) % 10 === 3);
+}
+
 console.log(fails ? `daurade emu: ${fails} FAILED` : "daurade emu: all passed");
 process.exit(fails ? 1 : 0);

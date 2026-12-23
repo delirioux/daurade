@@ -64,6 +64,7 @@ typedef struct {
 
 void du_init(da_ui *u, da_groove *g);
 void du_knob(da_ui *u, int knob, int delta);
+int du_knob_steps(const da_ui *u, int knob);   /* its value's steps from end to end, 0: a list */
 void du_button(da_ui *u, int button, bool down);
 void du_key(da_ui *u, int note, bool down);
 void du_tick(da_ui *u, int ms);           /* timers; every frame */

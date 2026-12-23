@@ -11,6 +11,7 @@
  *     acts), a part's sound loaded when it changed (a preset load is the main loop's), the cards into the tracks,
  *     the LEDs, the settings and sets saved while stopped, the screen.
  * Tracks: 1 STABS, 2 BASS, 3 LEAD, 4 DRUMS (da_sounds.h). */
+#include "knob_accel.h"
 #include "da_groove.h"
 #include "da_sounds.h"
 #include "da_ui.h"
@@ -272,6 +273,7 @@ static void da_fw_init(void)
 
 /* ---- the main loop ----------------------------------------------------------------------------------------------- */
 static uint32_t da_notes_prev;
+static knob_accel_t da_acc[NE];                          /* the knobs' speed */
 static void da_input(void)
 {
     uint32_t released = 0, pressed = fm1_input_edges(&released), b, k;
@@ -294,7 +296,7 @@ static void da_input(void)
         int32_t s = panel_enc(k);
         if (s) {
             fm1_irq_off();
-            du_knob(&da_u, KNOB[k], s);
+            du_knob(&da_u, KNOB[k], knob_accel(&da_acc[k], fm1_ms, s, du_knob_steps(&da_u, KNOB[k])));
             fm1_irq_on();
         }
     }

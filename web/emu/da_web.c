@@ -466,6 +466,8 @@ EXPORT uint32_t web_playing(void) { return da_g.playing; }
 /* Daurade's own, for the page and the test: the bar playing, the page shown, the style, the version */
 EXPORT uint32_t web_da_bar(void) { return (uint32_t)da_g.bar; }
 EXPORT uint32_t web_da_page(void) { return (uint32_t)da_u.page; }
+EXPORT uint32_t web_da_bpm(void) { return da_g.s.bpm; }
+EXPORT uint32_t web_da_song(void) { return da_g.next_song >= 0 ? (uint32_t)da_g.next_song : da_g.s.song; }
 EXPORT uint32_t web_da_style(void) { return (uint32_t)da_g.s.style; }
 EXPORT const char *web_da_version(void) { return DA_VERSION; }
 EXPORT uint32_t web_sample_rate(void) { return FS; }
