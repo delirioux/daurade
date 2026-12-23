@@ -43,7 +43,7 @@ second page where it has one. HOME takes you back to PLAY. The keys only ever pl
 | --- | --- |
 | Key and chords | **SCL**: **KEY**, **SCALE**, **CHORDS** (twelve loops), **BARS** a chord |
 | Groove | **ARP**: **SWING**, **HUMAN**, **HATS**, **FILLS** |
-| The song's shape | **ENV**: **ARC** (intro, main, build, drop, solo, breakdown), **BUILD**, **DROP** AUTO, **SOLO** AUTO |
+| The song's shape | **ENV**: **ARC** (ON: the next song after each round, LOOP: the same; intro, main, build, drop, solo, breakdown), **BUILD**, **DROP** AUTO, **SOLO** AUTO |
 | The solo | **SEQ**'s page: **SPEED**, **BEND**, **RANGE**, **BARS** |
 
 ## Keep and connect

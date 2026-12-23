@@ -229,6 +229,19 @@ static void da_splash(void)
 }
 
 /* ---- start ------------------------------------------------------------------------------------------------------ */
+/* another song at every power-on: the ADC's noise and the clock's start, as Tuna's */
+static uint32_t da_entropy(void)
+{
+    uint32_t h = 2166136261u;
+    for (int i = 0; i < 64; i++) {
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_BATT)) * 16777619u;
+        h = (h ^ (uint32_t)fm1_adc_read(FM1_ADC_MASTER)) * 16777619u;
+        h = (h ^ fm1_ticks()) * 16777619u;
+        h ^= h >> 15;
+    }
+    return h;
+}
+
 static void da_fw_init(void)
 {
     uint32_t i;
@@ -250,7 +263,7 @@ static void da_fw_init(void)
     da_init(&da_g, (float)FS);
     da_settings_load();
     da_g.s.palette = (uint8_t)(settings.palette % NPALETTES);
-    da_rebuild(&da_g);
+    da_queue_song(&da_g, (int)(da_entropy() % 1000u));       /* (the style and the rest as last left; stopped: at once) */
     da_set_sound(&da_g, da_sound, 0);
     du_init(&da_u, &da_g);
     da_sets_load();

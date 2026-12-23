@@ -112,6 +112,8 @@ typedef struct {
     /* what waits for the next bar line */
     int next_style;                                /* -1 none */
     int next_song;                                 /* -1 none */
+    bool own;                                      /* the song is as it came in: ARC may move on to the next */
+    uint8_t own_chords, own_snd[3];                /* its loop and sounds then */
     /* performance */
     bool drop;                                     /* the parts out but the loop */
     int drop_end;                                  /* the bar it comes back on */

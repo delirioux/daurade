@@ -1,3 +1,16 @@
+# Daurade 1.1
+
+More than one song.
+
+- Another song at every power-on, in the style and with the settings you left; until now it was the last one again,
+  on a new FM-1 always song 1.
+- ARC ON goes on to the next song after each full round, with its own chords and melody. ARC's new LOOP keeps the
+  same song round and round, as ON did before.
+- What you made yours stays: with a chord loop or a sound picked by hand, or a set loaded, the song does not
+  move on until you pick another one (ALGORITHM).
+
+To go back: Felucca's or [Tuna](https://github.com/delirioux/tuna)'s installer, or the official V15.
+
 # Daurade 1.0.2
 
 The keys play what you press: a note off the scale is yours to play. MENU's new SNAP (hold HOME, KNOB 3) snaps

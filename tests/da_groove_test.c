@@ -182,6 +182,32 @@ int main(void)
     /* the scale snap: F# DORIAN has no G */
     da_style_apply(&s, DA_ST_FILTER_HOUSE);
     CHECK(da_snap(&s, 67) == 66 || da_snap(&s, 67) == 68, "G onto F# Dorian: %d", da_snap(&s, 67));
+    /* ARC ON: the next song after a full round; LOOP, a sound or a loop changed by hand, a set loaded: the same */
+    {
+        da_init(&g, SR);
+        da_set_sound(&g, sound, 0);
+        CHECK(g.s.arc == 1, "ARC on by default");
+        da_queue_song(&g, 999);
+        CHECK(g.s.song == 999, "stopped: a song at once");
+        da_play(&g, true);
+        for (int b = 0; b < 400 && g.arc_round < 1; ++b) run_bars(1);
+        CHECK(g.arc_round == 1 && g.s.song == 0, "a round over: song 999 goes on to 0 (%d)", g.s.song);
+        for (int b = 0; b < 400 && g.arc_round < 2; ++b) run_bars(1);
+        CHECK(g.s.song == 1, "and on to the next (%d)", g.s.song);
+        g.s.arc = 2;
+        for (int b = 0; b < 400 && g.arc_round < 3; ++b) run_bars(1);
+        CHECK(g.arc_round == 3 && g.s.song == 1, "LOOP: the same song again (%d)", g.s.song);
+        g.s.arc = 1;
+        g.s.snd[1] = (uint8_t)(g.s.snd[1] ? 0 : 1);
+        for (int b = 0; b < 400 && g.arc_round < 4; ++b) run_bars(1);
+        CHECK(g.arc_round == 4 && g.s.song == 1, "a sound picked by hand: the song stays (%d)", g.s.song);
+        da_queue_song(&g, 5);
+        run_bars(1);
+        g.own = false;                             /* (as a set loaded) */
+        for (int b = 0; b < 400 && g.arc_round < 5; ++b) run_bars(1);
+        CHECK(g.arc_round == 5 && g.s.song == 5, "a set: the song stays (%d)", g.s.song);
+        da_play(&g, false);
+    }
     printf("da_groove: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;
 }

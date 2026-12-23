@@ -239,7 +239,7 @@ void da_settings_fix(da_settings *s)
     s->delay = (uint8_t)clampi(s->delay, 0, 100);
     s->dtime = (uint8_t)clampi(s->dtime, 0, DA_DTIME_COUNT - 1);
     s->width = (uint8_t)clampi(s->width, 0, 100);
-    s->arc = (uint8_t)(s->arc ? 1 : 0);
+    s->arc = (uint8_t)(s->arc > 2 ? 1 : s->arc);   /* (2: LOOP) */
     s->build = (uint8_t)(s->build >= 16 ? 16 : s->build >= 8 ? 8 : 4);
     s->drop = (uint8_t)(s->drop ? 1 : 0);
     s->solo = (uint8_t)(s->solo ? 1 : 0);
@@ -494,6 +494,7 @@ static const drum_pat_t DRUM_PATS[6] = {
 };
 
 /* ---- the engine ------------------------------------------------------------------------------------------- */
+static void own_now(da_groove *g);
 void da_init(da_groove *g, float sample_rate)
 {
     memset(g, 0, sizeof *g);
@@ -506,6 +507,7 @@ void da_init(da_groove *g, float sample_rate)
         g->key_note[k] = -1;
     for (int p = 0; p < DA_PARTS; ++p)
         g->cut[p] = 127;
+    own_now(g);
     da_rebuild(g);
 }
 
@@ -667,6 +669,33 @@ static int arc_next(const da_groove *g, int phase)
     }
 }
 
+/* the song as it came in: its loop and its sounds. Changed by hand, or a set loaded, the song stays (song_moves) */
+static void own_now(da_groove *g)
+{
+    g->own_chords = g->s.chords;
+    for (int i = 0; i < 3; ++i)
+        g->own_snd[i] = g->s.snd[i];
+    g->own = true;
+}
+
+/* ARC ON: after a full round the next song; LOOP, or a song made yours: the same one round again */
+static bool song_moves(const da_groove *g)
+{
+    return g->s.arc == 1 && g->own && g->s.chords == g->own_chords &&
+           g->s.snd[0] == g->own_snd[0] && g->s.snd[1] == g->own_snd[1] && g->s.snd[2] == g->own_snd[2];
+}
+
+/* a song in now: its loop (and sounds) from the style's */
+static void song_in(da_groove *g, int song)
+{
+    g->s.song = (uint16_t)song;
+    uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
+    g->s.chords = DA_STYLE[g->s.style].loops[rnd_n(&r, 4)];
+    g->next_song = -1;
+    da_rebuild(g);
+    own_now(g);
+}
+
 /* a new bar: what waited for the bar line comes in, the arc moves on */
 static void bar_line(da_groove *g)
 {
@@ -699,15 +728,12 @@ static void bar_line(da_groove *g)
             g->s.song = (uint16_t)keep_song;
         g->next_style = -1;
         g->next_song = -1;
+        own_now(g);
         g->sound_sig++;
         da_all_off(g);
         da_rebuild(g);
     } else if (g->next_song >= 0) {
-        g->s.song = (uint16_t)g->next_song;
-        uint32_t r = (uint32_t)g->s.song * 2246822519u + (uint32_t)g->s.style;
-        g->s.chords = DA_STYLE[g->s.style].loops[rnd_n(&r, 4)];
-        g->next_song = -1;
-        da_rebuild(g);
+        song_in(g, g->next_song);
     }
     if (g->drop && !g->drop_held && g->bar >= g->drop_end) {
         g->drop = false;
@@ -719,7 +745,10 @@ static void bar_line(da_groove *g)
             if (g->arc_phase == DA_ARC_OUT) {      /* round again: a new hook */
                 g->arc_round++;
                 g->hook_var++;
-                da_rebuild(g);
+                if (song_moves(g))
+                    song_in(g, (g->s.song + 1) % 1000);     /* (its own melody with it) */
+                else
+                    da_rebuild(g);
             }
             if (nx == DA_ARC_MAIN || nx == DA_ARC_SOLO)
                 g->crash_next = true;

@@ -97,6 +97,7 @@ typedef struct {
 } du_cdef;
 #define DS_(f) ((uint8_t)__builtin_offsetof(da_settings, f))
 static const char *const DN_ONOFF[] = {"OFF", "ON"};
+static const char *const DN_ARC[] = {"OFF", "ON", "LOOP"};   /* (ON: the next song after each round; LOOP: the same) */
 static const char *const DN_AUTO[] = {"OFF", "AUTO"};
 static const char *const DN_LOOK[] = {"FLAT", "LINE"};
 static const char *const DN_HATS[] = {"8THS", "16THS", "OFFBEAT", "OPEN"};
@@ -128,7 +129,7 @@ static const du_cdef DU_CARDS[DU_PAGES][4] = {
     [DU_PG_MIX] = {C_NUM("STABS", lvl[0]), C_NUM("BASS", lvl[1]), C_NUM("LEAD", lvl[2]), C_NUM("DRUMS", lvl[3])},
     [DU_PG_SPACE] = {C_NUM("REVERB", reverb), C_NUM("DELAY", delay),
                      {"TIME", DS_(dtime), DC_LIST, 0, DA_DTIME_COUNT - 1, 1, DAS_DTIME_NAMES, 0}, C_NUM("WIDTH", width)},
-    [DU_PG_ARC] = {C_LIST("ARC", arc, DN_ONOFF), C_VALS("BUILD", build, DV_BUILD), C_LIST("DROP", drop, DN_AUTO),
+    [DU_PG_ARC] = {C_LIST("ARC", arc, DN_ARC), C_VALS("BUILD", build, DV_BUILD), C_LIST("DROP", drop, DN_AUTO),
                    C_LIST("SOLO", solo, DN_AUTO)},
     [DU_PG_SOLO] = {C_LIST("SPEED", speed, DN_SPEED), C_NUM("BEND", bend), C_VALS("RANGE", range, DV_RANGE),
                     C_VALS("BARS", solo_bars, DV_SOLO)},
@@ -814,6 +815,7 @@ static void du_load_set(da_ui *u, int i)
     da_settings_fix(&s);
     da_all_off(g);
     g->s = s;
+    g->own = false;                                /* (a set stays the song it is until another is picked) */
     g->next_style = g->next_song = -1;
     da_rebuild(g);
     g->sound_sig++;

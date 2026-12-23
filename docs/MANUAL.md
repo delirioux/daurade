@@ -6,7 +6,7 @@ A page's button pressed again goes to its second page where it has one.
 
 ## Playing
 
-PLAY starts with the intro (with ARC on) and stops. PRESETS opens the list of the ten styles while you turn; the
+Every power-on brings another song in the style you left. PLAY starts with the intro (with ARC on) and stops. PRESETS opens the list of the ten styles while you turn; the
 chosen one comes in on the next bar line, NEXT on the footer until it does. ALGORITHM picks a new song in the same
 style on the next bar: its number seeds the chord loop, the bass line and the hook, so a song always comes back the
 same. SELECT is the tempo, MASTER the volume.
@@ -40,7 +40,7 @@ never change a setting.
 | **DRUMS** (EDIT) | **KIT** as on SOUND. **KICK** PUNCH or ROUND. **SNARE** CLAP, SNARE or BOTH. **SNAP** the transients: from round to very crisp. |
 | **MIX** (GLO) | the four parts' levels. |
 | **SPACE** (GLO again) | **REVERB**, **DELAY**, **TIME** the delay in 1/16, 1/8, 3/16 or 1/4, **WIDTH** the stereo spread. |
-| **ARC** (ENV) | **ARC** on: the song shapes itself, intro, main, build, drop, solo, breakdown and round again with a new hook; off: the main groove on and on. **BUILD** 4, 8 or 16 bars. **DROP** AUTO: the arc drops after a build. **SOLO** AUTO: the arc plays a solo. |
+| **ARC** (ENV) | **ARC** on: the song shapes itself, intro, main, build, drop, solo, breakdown, then the next song (one you changed by hand, or a set's, stays); LOOP: the same song again with a new hook; OFF: the main groove on and on. **BUILD** 4, 8 or 16 bars. **DROP** AUTO: the arc drops after a build. **SOLO** AUTO: the arc plays a solo. |
 | **SOLO** (SEQ) | **SPEED** 1/8, triplets or 1/16. **BEND** how much it bends into notes. **RANGE** 1, 2 or 3 octaves. **BARS** 2, 4 or 8. |
 | **SETS** (SAVE) | Eight sets: the whole groove, style and all. **SET** picks one, **LOAD** and **STORE** turned right do it, **CLEAR** turned right three times empties it. |
 | **MENU** (hold HOME) | **COLOR** the palette: NEBULA by default, and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. The page shows the version and the **CPU**: the audio's load, read every half second, as [Tuna](https://github.com/delirioux/tuna) shows it (the browser measures none: 0 %). |
