@@ -8,6 +8,7 @@
   firmware/daurade-X.Y-VER.fwsc  the package (+ LICENSE, LICENSING.md, LICENSES/: it holds JieLi SDK files under
                               Apache-2.0, see LICENSING.md)
   try/                        the browser build (build/da_emu, web/emu/da_build.sh), when it was built
+  cheatsheet/                 the cheat sheet (docs/cheatsheet.html, a fragment) as a page (fmhub.json's "cheat")
   daurade-logo.png
 
   web/da_make_site.py build/felucca.fwsc VERSION OUT_DIR
@@ -41,6 +42,22 @@ def felucca_version():
 def da_version():
     m = re.search(r'#define DA_VERSION "([^"]*)"', (ROOT / "firmware/src/da_version.h").read_text(encoding="utf-8"))
     return m[1] if m else "?"
+
+
+def cheat(out):
+    """the cheat sheet as a page of its own, with this version on it"""
+    ver = re.search(r'#define DA_VERSION "([^"]*)"', (ROOT / "firmware/src/da_version.h").read_text(encoding="utf-8"))[1]
+    frag = (ROOT / "docs/cheatsheet.html").read_text(encoding="utf-8")
+    frag, n = re.subn(r"FM-1 · [0-9.]+", f"FM-1 · {ver}", frag)
+    if n != 1:
+        raise SystemExit("docs/cheatsheet.html must have its version (FM-1 · X.Y) once")
+    d = Path(out) / "cheatsheet"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,'
+        'initial-scale=1"><title>Daurade cheat sheet</title><link rel="icon" href="../daurade-logo.png"></head>'
+        '<body style="margin:0;background:#0A0B0D;display:flex;justify-content:center"><div style="max-width:380px;'
+        'width:100%;box-sizing:border-box;padding:28px 16px 16px">' + frag + "</div></body></html>\n", encoding="utf-8")
 
 
 def main(pkg, build, out):
@@ -83,6 +100,7 @@ def main(pkg, build, out):
         encoding="utf-8")
     for doc in ("LICENSE", "LICENSING.md"):
         shutil.copy(ROOT / doc, fw / doc)
+    cheat(out)
     shutil.copy(ROOT / "docs/daurade-logo.png", out / "daurade-logo.png")
     emu = ROOT / "build/da_emu"
     try_link = ""
