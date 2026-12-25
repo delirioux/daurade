@@ -16,7 +16,7 @@ very crisp drums. Ten styles on two sides, CHROME and SESSION. You steer it with
 solo, play the lead yourself on the keys. Built on [Tuna](https://github.com/delirioux/tuna) and
 [Felucca](docs/FELUCCA.md).
 
-> **Version 1.1.1.** Runs on the FM-1. Built with no warranty. [Felucca](https://github.com/hugelton/Felucca)'s or Tuna's installer, or the official V15,
+> **Version 1.2.** Runs on the FM-1. Built with no warranty. [Felucca](https://github.com/hugelton/Felucca)'s or Tuna's installer, or the official V15,
 > takes the FM-1 back.
 
 <p align="center"><img src="docs/daurade-play.gif" alt="PLAY: the chords, the filter's sweep, the pump" width="240"></p>
@@ -81,7 +81,7 @@ build with a snare roll and the filter opening, a drop, a solo, a breakdown, and
 | SEQ | SOLO: a solo from the next beat, over SOLO's bars; again, it stops. Shows the SOLO page |
 | keys | the lead, live, as you press them; MENU's SNAP on: snapped to the scale. The keys only ever play music |
 | OCT- / OCT+ | the keys' octave |
-| HOME | PLAY; hold it: MENU (COLOR, LOOK, SNAP) |
+| HOME | PLAY; hold it: MENU (COLOR, LOOK, SNAP, GLUE) |
 | FX | SOUND (the four parts' sounds), again: TONE (RESO DRIVE PHASER CRUSH) |
 | LFO | VOICE (VOWELS SHIFT TALK GLIDE) |
 | SCL | KEY (KEY SCALE CHORDS BARS) |

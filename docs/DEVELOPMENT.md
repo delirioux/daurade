@@ -41,6 +41,7 @@ Daurade's files are `firmware/src/da_*`, `tests/da_*`, `tools/da_*`, `web/da_*` 
 | `da_groove.h/.c` | the engine: ten styles, twelve chord loops, the rhythm families of each part, the hook, the arc, the sweep and the pump, DROP, SOLO, the keys, swing and human timing. Plain C, no Felucca: it runs on the host as it does on the FM-1 |
 | `da_sounds.h` | the forty sounds on Felucca's engines and their trims, the two kits, and how a part's cards set its track (level, pan, sends, the matrix's sweep and pump slots, the VOICE page, TONE) |
 | `da_fm6.inc` | the FM6 patches (REED EP, SLAP, BRASS, FRETLESS), made by `tools/da_fm6.py` |
+| `da_master.c` | the mix bus (in `fx.c`'s `mix_block`, before MASTER): the room's first reflections, the fixed EQ, GLUE's compressor |
 | `da_ui.h/.c` | the thirteen pages, the cards, the styles list, the sets, on Felucca's `gfx.c` |
 | `da_fw.c` | the glue: the groove on the tracks and MIDI out, loading a part's sound when it changes, the panel, the key LEDs, the settings and the sets in flash, the splash |
 | `da_logo.inc` | the splash logo, made by `tools/da_logo.py` from the same drawing as `assets/logo.svg` (`tools/draw_logo.py`) |

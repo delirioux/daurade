@@ -1,3 +1,11 @@
+# Daurade 1.2
+
+- The whole mix finished: a small stereo room round it (SPACE's REVERB sets how much), a little less boxy in the
+  low-mids and more open on top.
+- GLUE (MENU, hold HOME, KNOB 4): a compressor over the mix, SOFT, FULL or OFF. The sound stays the same wherever the
+  MASTER knob is.
+- Your saved sets stay as they are.
+
 # Daurade 1.1.1
 
 Faster knobs: a quick turn goes up to eight times as far on wide values (the tempo, the songs);

@@ -4,6 +4,7 @@
  * palette written out, and the layout lint (from Tuna's and Flyfish's UI tests): every text inside its canvas, not
  * cut, not ellipsised unless it is a name, no two texts of one canvas overlapping.
  *   tests/da_ui_test.sh [OUTDIR]     (exit 0: all passed; PNGs and a GIF of PLAY under OUTDIR) */
+#include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -307,6 +308,17 @@ int main(int argc, char **argv)
     CHECK(ui.page == DU_PG_MENU, "HOME held: MENU");
     shot("16_menu");
     all_palettes("menu");
+    CHECK(g.s.glue == DA_GLUE_SOFT, "GLUE: SOFT by default");
+    du_knob(&ui, DU_K4, 1);
+    CHECK(g.s.glue == DA_GLUE_FULL, "KNOB 4: GLUE FULL");
+    {   /* a 1.1 record ends where GLUE starts: a set out of it keeps everything, GLUE its default */
+        da_settings old = g.s, s;
+        da_defaults(&s);
+        memcpy(&s, &old, 50);
+        da_settings_fix(&s);
+        CHECK(offsetof(da_settings, glue) == 50 && s.song == old.song && s.glue == DA_GLUE_SOFT, "a 1.1 record: GLUE SOFT");
+    }
+    du_knob(&ui, DU_K4, -1);
     press(DU_B_HOME);
     CHECK(ui.page == DU_PG_PLAY, "HOME: PLAY");
     /* ALGORITHM: a new song on the next bar */

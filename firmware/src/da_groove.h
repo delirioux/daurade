@@ -71,7 +71,10 @@ typedef struct {
                                                     * default); in the byte that was padding, so the size and the
                                                     * saved sets stay as they were */
     uint16_t song;                                 /* ALGORITHM: the song number in the style, 0..999 */
+    uint8_t glue;                                  /* MENU: GLUE, the mix bus's compressor, DA_GLUE_* (da_master.c); after
+                                                    * the 1.1 record's end, so an older one brings its default */
 } da_settings;
+enum { DA_GLUE_OFF, DA_GLUE_SOFT, DA_GLUE_FULL, DA_GLUES };
 
 typedef struct {
     uint8_t on, part, note, vel;                   /* DRUMS: note is DA_DR_*; vel 1..127 (on) */
