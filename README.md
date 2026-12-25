@@ -2,6 +2,8 @@
 
 **[Quick cheat sheet](https://delirioux.github.io/daurade/cheatsheet/): every control and what it does.**
 
+**[Daurade button map basic](docs/button-map-basic.png): where each button takes you, on one page.**
+
 # Daurade
 
 <p align="center"><img src="docs/daurade-logo.png" alt="Daurade" width="256"></p>
