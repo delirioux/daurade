@@ -82,6 +82,7 @@ int main(int argc, char **argv)
     if (getenv("STYLE")) da_style_apply(&G.s, env_int("STYLE", 0));
     G.s.song = (uint16_t)env_int("SONG", 0);
     G.s.arc = (uint8_t)env_int("ARC", 1);
+    if (getenv("GLUE")) G.s.glue = (uint8_t)env_int("GLUE", 1);
     if (getenv("KIT")) G.s.snd[3] = (uint8_t)env_int("KIT", 0);
     if (getenv("SWEEP")) G.s.sweep = (uint8_t)env_int("SWEEP", 62);
     if (getenv("PUMP")) G.s.pump = (uint8_t)env_int("PUMP", 70);

@@ -99,6 +99,7 @@ typedef struct {
 static const char *const DN_ONOFF[] = {"OFF", "ON"};
 static const char *const DN_ARC[] = {"OFF", "ON", "LOOP"};   /* (ON: the next song after each round; LOOP: the same) */
 static const char *const DN_AUTO[] = {"OFF", "AUTO"};
+static const char *const DN_GLUE[] = {"OFF", "SOFT", "FULL"};
 static const char *const DN_LOOK[] = {"FLAT", "LINE"};
 static const char *const DN_HATS[] = {"8THS", "16THS", "OFFBEAT", "OPEN"};
 static const char *const DN_FILLS[] = {"OFF", "8 BARS", "4 BARS", "2 BARS"};
@@ -135,7 +136,7 @@ static const du_cdef DU_CARDS[DU_PAGES][4] = {
                     C_VALS("BARS", solo_bars, DV_SOLO)},
     [DU_PG_SETS] = {{"SET", 0, DC_SETSEL, 0, DA_SETS - 1, 1, 0, 0}, {"LOAD", 0, DC_LOAD, 0, 0, 1, 0, 0},
                     {"STORE", 0, DC_STORE, 0, 0, 1, 0, 0}, {"CLEAR", 0, DC_CLEAR, 0, 0, 1, 0, 0}},
-    [DU_PG_MENU] = {{"COLOR", DS_(palette), DC_PAL, 0, 10, 1, 0, 0}, C_LIST("LOOK", look, DN_LOOK), C_LIST("SNAP", keysnap, DN_ONOFF), C_OFF},
+    [DU_PG_MENU] = {{"COLOR", DS_(palette), DC_PAL, 0, 10, 1, 0, 0}, C_LIST("LOOK", look, DN_LOOK), C_LIST("SNAP", keysnap, DN_ONOFF), C_LIST("GLUE", glue, DN_GLUE)},
 };
 static const char *const DU_PAGE_NAMES[DU_PAGES] = {"PLAY", "SOUND", "TONE", "VOICE", "KEY", "GROOVE", "DRUMS", "MIX",
                                                     "SPACE", "ARC", "SOLO", "SETS", "MENU"};
@@ -812,6 +813,7 @@ static void du_load_set(da_ui *u, int i)
     s.palette = g->s.palette;
     s.look = g->s.look;
     s.keysnap = g->s.keysnap;
+    s.glue = g->s.glue;
     da_settings_fix(&s);
     da_all_off(g);
     g->s = s;

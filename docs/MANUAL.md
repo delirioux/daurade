@@ -39,11 +39,11 @@ never change a setting.
 | **GROOVE** (ARP) | **SWING** on the sixteenths. **HUMAN** timing and velocity, as a player would. **HATS** 8THS, 16THS, OFFBEAT or OPEN. **FILLS** every 8, 4 or 2 bars, or none. |
 | **DRUMS** (EDIT) | **KIT** as on SOUND. **KICK** PUNCH or ROUND. **SNARE** CLAP, SNARE or BOTH. **SNAP** the transients: from round to very crisp. |
 | **MIX** (GLO) | the four parts' levels. |
-| **SPACE** (GLO again) | **REVERB**, **DELAY**, **TIME** the delay in 1/16, 1/8, 3/16 or 1/4, **WIDTH** the stereo spread. |
+| **SPACE** (GLO again) | **REVERB** (and the small room round the whole mix; at 0 neither), **DELAY**, **TIME** the delay in 1/16, 1/8, 3/16 or 1/4, **WIDTH** the stereo spread. |
 | **ARC** (ENV) | **ARC** on: the song shapes itself, intro, main, build, drop, solo, breakdown, then the next song (one you changed by hand, or a set's, stays); LOOP: the same song again with a new hook; OFF: the main groove on and on. **BUILD** 4, 8 or 16 bars. **DROP** AUTO: the arc drops after a build. **SOLO** AUTO: the arc plays a solo. |
 | **SOLO** (SEQ) | **SPEED** 1/8, triplets or 1/16. **BEND** how much it bends into notes. **RANGE** 1, 2 or 3 octaves. **BARS** 2, 4 or 8. |
 | **SETS** (SAVE) | Eight sets: the whole groove, style and all. **SET** picks one, **LOAD** and **STORE** turned right do it, **CLEAR** turned right three times empties it. |
-| **MENU** (hold HOME) | **COLOR** the palette: NEBULA by default, and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. The page shows the version and the **CPU**: the audio's load, read every half second, as [Tuna](https://github.com/delirioux/tuna) shows it (the browser measures none: 0 %). |
+| **MENU** (hold HOME) | **COLOR** the palette: NEBULA by default, and Felucca's. **LOOK** FLAT or LINE. **SNAP** the keys: OFF, as you press them (the default), or ON, onto the scale. **GLUE** the compressor over the whole mix: SOFT (the default, it leaves the PUMP its room), FULL or OFF. The page shows the version and the **CPU**: the audio's load, read every half second, as [Tuna](https://github.com/delirioux/tuna) shows it (the browser measures none: 0 %). |
 
 A style sets its tempo, sounds, key, chord loop, groove, drums and space. MIX, ARC, SOLO and MENU stay yours.
 

@@ -202,6 +202,7 @@ void da_defaults(da_settings *s)
     s->palette = 10;                               /* NEBULA (ui_palettes.h UI_NEBULA_INDEX) */
     s->look = 0;
     s->keysnap = 0;                                /* (the keys as pressed) */
+    s->glue = DA_GLUE_SOFT;                        /* (the PUMP does the rest) */
 }
 
 void da_settings_fix(da_settings *s)
@@ -250,6 +251,8 @@ void da_settings_fix(da_settings *s)
     s->bpm = (uint8_t)clampi(s->bpm ? s->bpm : 124, 60, 200);
     s->look = (uint8_t)(s->look ? 1 : 0);
     s->keysnap = (uint8_t)(s->keysnap == 1);       /* (an old record's padding: OFF) */
+    if (s->glue >= DA_GLUES)
+        s->glue = DA_GLUE_SOFT;
     if (s->song > 999)
         s->song = 0;
 }
@@ -724,6 +727,7 @@ static void bar_line(da_groove *g)
         g->s.palette = old.palette;
         g->s.look = old.look;
         g->s.keysnap = old.keysnap;
+        g->s.glue = old.glue;
         if (keep_song >= 0)
             g->s.song = (uint16_t)keep_song;
         g->next_style = -1;

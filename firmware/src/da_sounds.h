@@ -297,6 +297,10 @@ static inline void das_song(const da_settings *s)
     song.g[G_RSIZE] = (int16_t)(60 + s->reverb * 30 / 100);
     song.g[G_RDAMP] = 50;
     song.g[G_RTYPE] = 0;                          /* (Felucca's ROOM model) */
+#if FELUCCA_DAURADE
+    dam_room = s->reverb;                         /* (the mix bus: da_master.c) */
+    dam_glue = s->glue;
+#endif
 }
 
 /* a LEAD note-on, just before it sounds: with PHRASE, the robot takes this note's vowel (the audio ISR) */
