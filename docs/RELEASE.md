@@ -1,3 +1,8 @@
+# Daurade 1.2.1
+
+- The messages at the top of the screen show whole, their numbers too ("STORED IN SET 3"): a long one has the battery's room
+  while it shows, a very long one the tempo's.
+
 # Daurade 1.2
 
 - The whole mix finished: a small stereo room round it (SPACE's REVERB sets how much), a little less boxy in the

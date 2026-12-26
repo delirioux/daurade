@@ -269,20 +269,25 @@ static void du_draw_head(da_ui *u)
     if (!u->force && sig == u->sig_head)
         return;
     u->sig_head = sig;
+    /* a text too long for its room has the badge's and the battery's too while it shows, a longer one the tempo's: its
+     * end is often its number (cv_text_fit: the host's layout lint reports one that is cut even so) */
+    int32_t mw = text_w(&AF_S, m) + (m[0] == 'N' ? 3 : 0), room = 206 - 106;
+    bool wide = mw > room, longer = mw > 234 - 106 && !hot;
+    int32_t mx = longer ? 24 : 106, right = wide ? 234 : 206;
     cv_begin(240, DU_HEAD, T_BG);
     du_icon_mid(8, DU_HEAD / 2, 16, g->playing ? ICON_X_PLAY : ICON_X_STOP, g->playing ? T_THEME : T_MID, T_BG);
-    du_icon_mid(54, DU_HEAD / 2, 16, ICON_TEMPO, T_MID, T_BG);
+    if (!longer) du_icon_mid(54, DU_HEAD / 2, 16, ICON_TEMPO, T_MID, T_BG);
     du_fmt_int(b, g->s.bpm);
-    cv_text_on(72, CAP_IN(M, DU_HEAD), &AF_M, b, hot ? T_ACCENT : T_THEME, T_BG);
+    if (!longer) cv_text_on(72, CAP_IN(M, DU_HEAD), &AF_M, b, hot ? T_ACCENT : T_THEME, T_BG);
     if (m[0]) {
         if (m[0] == 'N' && m[1] == 'E' && m[2] == 'X' && m[3] == 'T' && m[4] == ' ') {   /* NEXT in the accent */
-            int32_t x = cv_text_on(106, CAP_IN(S, DU_HEAD), &AF_S, "NEXT", T_ACCENT, T_BG) + 5;
-            cv_free_text(x, CAP_IN(S, DU_HEAD), &AF_S, m + 5, T_TEXT, T_BG, 186 - x);
+            int32_t x = cv_text_on(mx, CAP_IN(S, DU_HEAD), &AF_S, "NEXT", T_ACCENT, T_BG) + 5;
+            cv_text_fit(x, CAP_IN(S, DU_HEAD), &AF_S, m + 5, T_TEXT, T_BG, right - x);
         } else {
-            cv_free_text(106, CAP_IN(S, DU_HEAD), &AF_S, m, T_TEXT, T_BG, 186 - 106);
+            cv_text_fit(mx, CAP_IN(S, DU_HEAD), &AF_S, m, T_TEXT, T_BG, right - mx);
         }
     }
-    {
+    if (!wide) {
         static const uint8_t BAT[5] = {ICON_X_BAT0, ICON_X_BAT1, ICON_X_BAT3, ICON_X_BAT4, ICON_X_BAT_CHG};
         int lv = du_clampi(u->batt, 0, 4);
         du_icon_mid(214, DU_HEAD / 2, 24, BAT[lv], lv == 1 ? T_ACCENT : lv == 0 ? T_MID : T_THEME, T_BG);
