@@ -123,5 +123,5 @@ sysroot). Design notes and the plan: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 ## Credits and licence
 
 GPL-3.0-only. Daurade by delirioux, written with Claude; a fork of Flyfish and Tuna (delirioux), forks of Felucca by
-Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's. The drum samples are CC0. See
+Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's; the update loader's screen by Charles Vestal and Henri David, its key lights by KarolGralewski (felucca-bsp). The drum samples are CC0. See
 [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
