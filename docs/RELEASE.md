@@ -1,3 +1,10 @@
+# Daurade 1.2.2
+
+- The FM-1 shows how an install goes: UPDATING with a bar and a percentage, and the keys light up from left to right
+  along with it, in place of a black screen. If the cable drops it says USB LOST, and at the end DONE.
+- Newer FM-1s (the ones with the logo under the screen) get the screen's full setup, so colours no longer look
+  washed out there and the screen no longer stays blank.
+
 # Daurade 1.2.1
 
 - The messages at the top of the screen show whole, their numbers too ("STORED IN SET 3"): a long one has the battery's room

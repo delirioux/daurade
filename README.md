@@ -16,7 +16,7 @@ very crisp drums. Ten styles on two sides, CHROME and SESSION. You steer it with
 solo, play the lead yourself on the keys. Built on [Tuna](https://github.com/delirioux/tuna) and
 [Felucca](docs/FELUCCA.md).
 
-> **Version 1.2.1.** Runs on the FM-1. Built with no warranty. [Felucca](https://github.com/hugelton/Felucca)'s or Tuna's installer, or the official V15,
+> **Version 1.2.2.** Runs on the FM-1. Built with no warranty. [Felucca](https://github.com/hugelton/Felucca)'s or Tuna's installer, or the official V15,
 > takes the FM-1 back.
 
 <p align="center"><img src="docs/daurade-play.gif" alt="PLAY: the chords, the filter's sweep, the pump" width="240"></p>
@@ -123,5 +123,5 @@ sysroot). Design notes and the plan: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 ## Credits and licence
 
 GPL-3.0-only. Daurade by delirioux, written with Claude; a fork of Flyfish and Tuna (delirioux), forks of Felucca by
-Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's. The drum samples are CC0. See
+Leo Kuroshita, Hügelton Instruments; the web installer is Felucca's; the update loader's screen by Charles Vestal and Henri David, its key lights by KarolGralewski (felucca-bsp). The drum samples are CC0. See
 [CREDITS.md](CREDITS.md) and [LICENSING.md](LICENSING.md).
