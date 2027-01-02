@@ -31,8 +31,24 @@ jobs:
       - name: Python packages (the UI font and icons are rasterised at build time)
         run: pip install Pillow fonttools
 
+      - name: JieLi toolchain from the cache (JieLi's server is not always reachable)
+        id: toolchain
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.jieli
+          # the download has no version in its address: raise v1 to fetch a newer toolchain
+          key: jieli-toolchain-v1-${{ runner.os }}-${{ hashFiles('tools/get_toolchain.sh') }}
+
       - name: JieLi toolchain (clang 4.0.1 for pi32v2)
+        if: steps.toolchain.outputs.cache-hit != 'true'
         run: sh tools/get_toolchain.sh
+
+      - name: Keep the toolchain in the cache (at once, so a later failure does not lose it)
+        if: steps.toolchain.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.jieli
+          key: ${{ steps.toolchain.outputs.cache-primary-key }}
 
       - name: JieLi AC79 SDK (three of its files go into the package; kept in vendor/jieli-ac79, gitee refuses CI)
         run: |
